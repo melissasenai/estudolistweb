@@ -1,10 +1,11 @@
 from flask import Flask, render_template, request, session, redirect
+from database import consultar_tarefas
 
 app = Flask(__name__)
 app.secret_key = "Melissa"
 
 # DADOS DE ACESSO DO ADMIN
-ADMIN_EMAIL = "melissa.oliveira@gmail.com"
+ADMIN_EMAIL = "melissaoltome@gmail.com"
 ADMIN_SENHA = "0000"
 
 @app.route("/") # HomePage - Página Inicial
@@ -13,9 +14,13 @@ def home():
         return redirect("/login")
 
     # Usuário logado
-    return render_template("index.html")
+    tarefas = consultar_tarefas()
+    return render_template("index.html", tarefas=tarefas)
 
 
+
+# --------------------
+# Rota de login
 @app.route("/login", methods=["GET","POST"]) # HomePage - Página Inicial
 def login():
     if "login" in session:

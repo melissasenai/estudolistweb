@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt=br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title> {% block title %} EsTuDoList {% endblock %} </title>
+</head>
+
+<body class="bg-slate-100 text-alate-800 min-h-screen">
+    <header class="bg-purple-400 text-white flex flex-col items-center p-2">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <h1 class="text-3xl md:text-2xl font-bold">EsToDoList</h1>
+        </div>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>

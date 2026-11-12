@@ -1,31 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+{% extends "base.html" %}
+{% block title %} Inicio | EsToDoList {% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <title>EsToDoList</title>
-</head>
-
-<body>
-    <h1>Login - EsToDoList</h1>
-    <form method="post" action="/login">
-        <label>E-mail: </label>
-        {% if msgerro %}
-            <p style="color: rgb(147, 3, 3)">{{msgerro}}</p>
-        {% endif %}
-        <br>
-        <input type="email" name="email" placeholder="Digite aqui seu e-mail..." required>
-        <br>
-        <input type="password" name="senha" placeholder="Digite aqui sua senha..." required>
-        <br><br>
-        <button type="submit">Acessar</button>
-
-    </form>
+{% block content %}
+    <main class="max-w-sm mx-auto px-4 py-10">
 
 
-</body>
+        <form method="post" action="/login" class="flex flex-col shadow p-4 bg-purple-400 ">
+            <label class="text-white">E-mail: </label>
+            {% if msgerro %}
+                <p style="color: rgb(147, 3, 3)">{{ msgerro }}</p>
+            {% endif %}
+            <br>
+            <input type="email" id="email" name="email" placeholder="Digite aqui seu e-mail..." required class="w-full border rounded-lg px-3 py-3
+            focus:oytline-none focus:ring-2 focus:ring-indigo-400
+            text-purple-600">
+            <br>
+            <input type="password" name="senha" placeholder="Digite aqui sua senha..." required class="w-full border rounded-lg px-3 py-3
+            focus:oytline-none focus:ring-2 focus:ring-indigo-400
+            text-purple-600">
+            <br><br>
+            <button class="text-white" type="submit">Acessar</button>
 
-</html>
+        </form>
+    </main>
+{% endblock %}
