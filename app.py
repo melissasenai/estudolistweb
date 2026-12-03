@@ -1,6 +1,6 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa)
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 app = Flask(__name__)
 app.secret_key = "Melissa"
@@ -148,13 +148,24 @@ def editar(idtarefa):
         flash("Não foi possível atualizar a tarefa.")
     return redirect("/")
 
-
 @app.before_request
 def proteger_rotas():
     publicas = ("login", "static")
-    if request.endpoint not in publicas and not session . get("login"):
+    if request.endpoint not in publicas and not session.get("login"):
         return redirect("/login")
+    
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
 
+    if tarefa is None:
+        flash("Tarefa não encontrada.")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta com sucesso!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000) # host='0.0.0.0' deixa o domínio público

@@ -51,7 +51,7 @@
                             {% else %}bg-green-100 text-green-700
                             {% endif %}">
                             Prioridade:
-                            {% if tarefa.prioridade == "ALTA" %}ALTA
+                            {% if tarefa.prioridade == "ALTA" %}Alta
                             {% elif tarefa.prioridade == "MEDIA" %}Média
                             {% else %}Baixa{% endif %}
                         </span>
@@ -63,6 +63,16 @@
                             <button type="submit"
                             class="w-full px-4 py-3 rounded-lg bg-green-100 text-green-700">
                             Concluir
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        {% if tarefa.status != "Pendente" %}
+                        <form action="/reabrir/{{ tarefa.idtarefa }}" method="POST"
+                            class="flex-1 sm:flex-none">
+                            <button type="submit"
+                            class="w-full px-4 py-3 rounded-lg bg-purple-100 text-purple-700">
+                            Reabrir
                             </button>
                         </form>
                         {% endif %}

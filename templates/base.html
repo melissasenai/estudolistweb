@@ -6,18 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title> {% block title %} EsTuDoList {% endblock %} </title>
+    <title> {% block title %} EsToDoList {% endblock %} </title>
 </head>
 
 <body class="bg-slate-100 text-alate-800 min-h-screen">
-    <header class="bg-purple-400 text-white flex flex-col items-center p-2">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-            <h1 class="text-3xl md:text-2xl font-bold">EsToDoList</h1>
-            {% if session.logado %}
-                <a href="/logout" class=""text-sm underline>Sair</a>
-            {% endif %}
-        </div>
-    </header>
+   <header class="bg-purple-400 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex items-center justify-between">
+
+        <div class="w-16"></div>
+
+        <h1 class="text-3xl md:text-3xl lg:text-5xl font-bold text-center">
+            EsToDoList
+        </h1>
+
+        {% if session.login %}
+            <a href="/logout"
+                class="text-sm rounded-full px-5 py-2 bg-purple-100 text-purple-700 font-medium hover:bg-purple-200 transition">
+                Sair
+            </a>
+        {% else %}
+            <div class="w-16"></div>
+        {% endif %}
+
+    </div>
+</header>
 
     {% include "_mensagens.html" %}
     {% block content %}
