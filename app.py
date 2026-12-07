@@ -1,13 +1,21 @@
+import os
 from datetime import date
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
-app = Flask(__name__)
-app.secret_key = "Melissa"
+load_dotenv()
+app = Flask(__name__, static_folder="public", static_url_path="")
 
-# DADOS DE ACESSO DO ADMIN
-ADMIN_EMAIL = "melissaoltome@gmail.com"
-ADMIN_SENHA = "0000"
+app.secret_key = os.environ["SECRET_KEY"]
+ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
+ADMIN_SENHA = os.environ["ADMIN_SENHA"]
+
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+)
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 
@@ -31,7 +39,7 @@ def adicionar():
     if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
         flash("Tarefa adicionada com sucesso!")
     else:
-        flash("Não foi possível dalvar. Confira a conexão com o banco.")
+        flash("Não foi possível salvar. Confira a conexão com o banco.")
     return redirect("/")
 
 @app.route("/") # HomePage - Página Inicial
